@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Private Message</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* floating hearts */
+.heart{
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:#ff4d6d;
+  transform:rotate(45deg);
+  animation:float 8s linear infinite;
+}
+
+.heart:before,
+.heart:after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  background:#ff4d6d;
+  border-radius:50%;
+}
+
+.heart:before{top:-7px;}
+.heart:after{left:-7px;}
+
+@keyframes float{
+  0%{transform:translateY(100vh) rotate(45deg);}
+  100%{transform:translateY(-10vh) rotate(45deg);}
+}
+
+/* container */
+.screen{
+  background:rgba(0,0,0,0.5);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  max-width:700px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+.hidden{
+  display:none;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 28px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff2e55;
+}
+
+#confession{
+  margin-top:20px;
+  font-size:17px;
+  line-height:1.7;
+  white-space:pre-line;
+}
+
+</style>
+</head>
+
+<body>
+
+<script>
+/* floating hearts */
+for(let i=0;i<35;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- intro screen -->
+<div id="intro" class="screen">
+  <h2>🔐 Private Message</h2>
+  <p>Hello. Someone from your class has something to tell you.</p>
+  <button onclick="openMessage()">Open Message</button>
+</div>
+
+<!-- confession screen -->
+<div id="main" class="screen hidden">
+  <h2>Hello</h2>
+  <p id="confession"></p>
+</div>
+
+<!-- music -->
+<audio id="music" loop>
+  <source src="daylight.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const text=`Hello, I'm one of your classmates.
+
+I've been wanting to say this for a while but I never had the courage before.
+
+One thing I admire about you is how mature you are. In group activities you naturally take the lead and guide everyone well.
+
+But what made me appreciate you more isn't just your leadership. It's the way you act, your personality, how you treat people, and even the small imperfections that make you who you are.
+
+Those things make you genuine and beautiful in your own way.
+
+As time passed, I realized I started liking you.
+
+Not just because of what you can do, but because of who you are.
+
+I just wanted to be honest about how I feel.
+
+No matter what your answer is, I will respect it.`;
+
+function openMessage(){
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+
+  // play the music
+  document.getElementById("music").play();
+
+  typeWriter();
+}
+
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("confession").innerHTML+=text.charAt(i);
+    i++;
+    setTimeout(typeWriter,35);
+  }
+}
+</script>
+
+</body>
+</html>
